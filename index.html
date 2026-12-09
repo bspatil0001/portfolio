@@ -5,623 +5,269 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Basavanagouda S Patil | Lead Frontend Engineer</title>
   <style>
-    /* Premium Staff/Lead Dark Theme System */
     :root {
-      --bg-main: #07090e;
-      --bg-surface: #0f172a;
-      --bg-card: #141e33;
-      --card-border: #1e293b;
-      --card-border-hover: #38bdf8;
-      
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-dim: #64748b;
-      
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.15);
-      --accent-soft: rgba(56, 189, 248, 0.08);
-      
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color-scheme: light;
+      --paper: #f5f7f3;
+      --white: #fff;
+      --ink: #14241e;
+      --muted: #4d6057;
+      --line: #d8e1db;
+      --green: #135c48;
+      --forest: #103c31;
+      --mint: #dff5e9;
+      --pale: #edf3ef;
+      --sans: "Avenir Next", Avenir, system-ui, sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--sans); }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    a { color: var(--green); text-underline-offset: 0.25em; }
+    :is(a, summary):focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+    [id] { scroll-margin-top: 1.5rem; }
+    ::selection { background: #b8edd9; color: var(--ink); }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    .nav-inner, .container, .footer-inner { width: min(100% - 4rem, 73rem); margin-inline: auto; }
+    .site-header { background: var(--white); border-bottom: 1px solid var(--line); }
+    .nav-inner { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .nav-logo { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--ink); font-size: 0.95rem; font-weight: 750; text-decoration: none; white-space: nowrap; }
+    .brand-mark { display: grid; place-items: center; width: 2.15rem; aspect-ratio: 1; background: var(--mint); color: var(--green); border-radius: 0.55rem; font-size: 0.82rem; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem clamp(0.5rem, 2vw, 1.6rem); list-style: none; padding: 0; margin: 0; }
+    .nav-links a { display: inline-flex; min-height: 2.75rem; align-items: center; color: var(--muted); font-size: 0.9rem; font-weight: 650; text-decoration: none; }
+    .nav-links a:hover { color: var(--green); text-decoration: underline; }
+    .nav-links .nav-contact { color: var(--green); border: 1px solid var(--line); border-radius: 0.55rem; padding-inline: 0.85rem; }
 
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      padding-top: 80px;
-      -webkit-font-smoothing: antialiased;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.05) 0%, transparent 70%),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    /* Fixed Navigation */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 70px;
-      background-color: rgba(7, 9, 14, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--card-border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 8%;
-      z-index: 1000;
-    }
-
-    .nav-logo {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-    }
-
-    .nav-logo span {
-      color: var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    /* Container */
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem;
-    }
-
-    section {
-      margin-bottom: 6rem;
-    }
-
-    .section-title {
-      font-size: 1.75rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .section-title::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background-color: var(--card-border);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 4rem 0 2rem;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.9rem;
-      background-color: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 9999px;
-      color: var(--accent);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-badge .pulse {
-      width: 8px;
-      height: 8px;
-      background-color: var(--accent);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent);
-    }
-
+    .hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(1.5rem, 4.5vw, 4.25rem); align-items: center; padding-block: clamp(2.4rem, 6vw, 5.1rem); }
+    .hero-copy { container-type: inline-size; }
+    .eyebrow { color: var(--green); font-size: 0.9rem; font-weight: 750; }
     .hero h1 {
-      font-size: 3.5rem;
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.75rem;
-      background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      margin-block: 0.45rem 1rem;
+      font-size: min(4.25vw, 3.9rem);
+      font-size: min(9.5cqi, 3.9rem);
+      font-weight: 780;
+      line-height: 1.08;
+      letter-spacing: -0.065em;
+      white-space: nowrap;
     }
+    .hero-copy > p:not(.eyebrow) { color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.2rem); max-width: 32rem; }
+    .hero-copy strong { color: var(--ink); }
+    .cta-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-top: 1.5rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.85rem; padding: 0.57rem 1rem; border: 1px solid transparent; border-radius: 0.55rem; font-size: 0.92rem; font-weight: 720; text-decoration: none; }
+    .btn-primary { background: var(--green); color: white; }
+    .btn-primary:hover { background: var(--forest); }
+    .btn-secondary { background: var(--white); border-color: #c6d5ce; color: var(--ink); }
+    .btn-secondary:hover { background: var(--mint); border-color: var(--green); }
+    .text-link { display: inline-flex; min-height: 2.75rem; align-items: center; padding-inline: 0.4rem; font-size: 0.92rem; font-weight: 700; }
 
-    .hero .title-sub {
-      font-size: 1.4rem;
-      color: var(--accent);
-      margin-bottom: 1.5rem;
-      font-weight: 600;
+    .impact-block { padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: 1rem; background: var(--forest); color: white; }
+    .impact-title { font-size: 1.1rem; font-weight: 730; }
+    .impact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; margin-top: 1rem; }
+    .impact-card { padding: 0.8rem; border: 1px solid #ffffff29; border-radius: 0.65rem; background: #ffffff0d; }
+    .impact-card .number { color: #cbf4dd; font-size: clamp(1.6rem, 3.15vw, 2.6rem); font-weight: 770; line-height: 1.02; letter-spacing: -0.06em; }
+    .impact-card .label { color: #e2eee9; font-size: 0.83rem; line-height: 1.4; margin-top: 0.38rem; }
+
+    .content-section { padding-block: clamp(2.2rem, 4vw, 3.6rem); border-top: 1px solid var(--line); }
+    .section-title { font-size: clamp(1.85rem, 3vw, 2.65rem); font-weight: 770; line-height: 1.15; letter-spacing: -0.045em; margin-bottom: 1.4rem; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 0.95rem; }
+    .project-card { padding: clamp(1.15rem, 2.4vw, 1.6rem); border: 1px solid var(--line); border-radius: 0.9rem; background: var(--white); }
+    .project-card h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); font-weight: 750; line-height: 1.2; letter-spacing: -0.035em; }
+    .project-company { color: var(--green); margin-bottom: 0.35rem; font-size: 0.85rem; font-weight: 730; }
+    .project-card p:not(.project-company), .project-card ul { color: var(--muted); }
+    .project-card p:not(.project-company) { margin-block: 0.7rem 0.9rem; }
+    .project-card ul, .job-bullets { margin: 0.55rem 0 0; padding-left: 1.2rem; }
+    .project-card li + li, .job-bullets li + li { margin-top: 0.35rem; }
+    .project-details { margin-top: 1.05rem; border-top: 1px solid var(--line); padding-top: 0.35rem; }
+    .project-details summary { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; min-height: 2.75rem; list-style: none; color: var(--green); cursor: pointer; font-size: 0.9rem; font-weight: 730; }
+    .project-details summary::-webkit-details-marker { display: none; }
+    .project-details summary::marker { content: ""; }
+    .project-details summary:hover { text-decoration: underline; }
+    .disclosure-icon { position: relative; width: 1.65rem; aspect-ratio: 1; border-radius: 50%; background: var(--pale); }
+    .disclosure-icon::before, .disclosure-icon::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 0.65rem; height: 2px; background: currentColor; transform: translate(-50%, -50%); }
+    .disclosure-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .project-details[open] .disclosure-icon::after { display: none; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag { padding: 0.19rem 0.55rem; background: var(--pale); color: #304b3e; border-radius: 0.35rem; font-size: 0.82rem; font-weight: 650; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+    .skill-card, .education-details { background: var(--white); border: 1px solid var(--line); padding: 1.15rem; border-radius: 0.8rem; }
+    .skill-card h3 { margin-bottom: 0.75rem; font-size: 1.04rem; }
+    .job-card { display: grid; grid-template-columns: minmax(12rem, 0.8fr) 2fr; gap: 2rem; padding: 1.35rem 0; border-top: 1px solid var(--line); }
+    .job-header { display: grid; align-content: start; gap: 0.38rem; }
+    .job-header > div:first-child { display: flex; flex-direction: column-reverse; }
+    .company { color: var(--green); font-size: 1.38rem; font-weight: 760; letter-spacing: -0.035em; }
+    .job-title { font-size: 0.95rem; font-weight: 710; }
+    .date-location, .job-bullets, .education-details { color: var(--muted); }
+    .date-location { font-size: 0.85rem; }
+    .job-bullets { margin-top: 0; }
+    .education-details h3 { color: var(--ink); font-size: 1.13rem; }
+    .contact { margin-block: 1.3rem 3rem; padding: clamp(1.3rem, 4vw, 2.65rem); background: var(--mint); border-radius: 1rem; }
+    .contact .section-title { margin-bottom: 0.55rem; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { padding-block: 1.2rem; color: var(--muted); font-size: 0.9rem; }
+
+    @media (max-width: 53rem) {
+      .nav-inner, .container, .footer-inner { width: calc(100% - 2.5rem); }
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .hero h1 { font-size: min(8vw, 3.9rem); font-size: min(9.5cqi, 3.9rem); }
     }
-
-    .hero p {
-      font-size: 1.125rem;
-      color: var(--text-secondary);
-      max-width: 850px;
-      margin-bottom: 2rem;
-      line-height: 1.75;
+    @media (max-width: 37rem) {
+      .nav-inner { align-items: flex-start; flex-direction: column; gap: 0.38rem; padding-block: 0.72rem 0.45rem; }
+      .nav-links .nav-contact { padding-inline: 0.5rem; }
+      .projects-grid, .skills-grid, .job-card { grid-template-columns: minmax(0, 1fr); }
+      .job-card { gap: 0.85rem; }
     }
-
-    .cta-group {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.8rem 1.6rem;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.925rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #07090e;
-      box-shadow: 0 4px 20px var(--accent-glow);
-    }
-
-    .btn-primary:hover {
-      background-color: #7dd3fc;
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      border: 1px solid var(--card-border);
-      color: var(--text-primary);
-      background-color: var(--bg-surface);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-
-    /* Key Impact Stats */
-    .impact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .impact-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .impact-card:hover {
-      border-color: var(--card-border-hover);
-      transform: translateY(-3px);
-    }
-
-    .impact-card .number {
-      font-size: 2.5rem;
-      font-weight: 800;
-      font-family: var(--font-mono);
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-
-    .impact-card .label {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.2s ease;
-    }
-
-    .project-card:hover {
-      border-color: var(--card-border-hover);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-    }
-
-    .project-card h3 {
-      font-size: 1.3rem;
-      color: var(--text-primary);
-      margin-bottom: 0.35rem;
-      font-weight: 700;
-    }
-
-    .project-company {
-      font-family: var(--font-mono);
-      font-size: 0.825rem;
-      color: var(--accent);
-      margin-bottom: 1rem;
-      font-weight: 600;
-    }
-
-    .project-card p {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      margin-bottom: 1.5rem;
-    }
-
-    .project-card ul {
-      list-style: none;
-      margin-bottom: 1.5rem;
-    }
-
-    .project-card ul li {
-      position: relative;
-      padding-left: 1.25rem;
-      margin-bottom: 0.5rem;
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-    }
-
-    .project-card ul li::before {
-      content: "▹";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-    }
-
-    /* Technical Skill Badges */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .skill-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 1.5rem;
-    }
-
-    .skill-card h3 {
-      font-size: 1rem;
-      font-family: var(--font-mono);
-      color: var(--accent);
-      margin-bottom: 1rem;
-      font-weight: 600;
-    }
-
-    .skill-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .tag {
-      background-color: var(--bg-card);
-      color: var(--text-primary);
-      border: 1px solid var(--card-border);
-      font-size: 0.825rem;
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-    }
-
-    /* Work Experience Timeline */
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .job-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 2rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .job-card:hover {
-      border-color: var(--card-border-hover);
-    }
-
-    .job-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .job-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .company {
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 1rem;
-    }
-
-    .date-location {
-      font-family: var(--font-mono);
-      font-size: 0.825rem;
-      color: var(--text-dim);
-      background-color: var(--bg-card);
-      padding: 0.3rem 0.75rem;
-      border-radius: 6px;
-      border: 1px solid var(--card-border);
-    }
-
-    .job-bullets {
-      list-style: none;
-    }
-
-    .job-bullets li {
-      position: relative;
-      padding-left: 1.5rem;
-      margin-bottom: 0.75rem;
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-    }
-
-    .job-bullets li::before {
-      content: "▹";
-      position: absolute;
-      left: 0;
-      color: var(--accent);
-      font-weight: bold;
-    }
-
-    .job-bullets li strong {
-      color: var(--text-primary);
-    }
-
-    /* Cards / Footer */
-    .info-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 2rem;
-    }
-
-    footer {
-      border-top: 1px solid var(--card-border);
-      text-align: center;
-      padding: 3rem 0;
-      color: var(--text-dim);
-      font-size: 0.875rem;
-      font-family: var(--font-mono);
-    }
-
-    @media (max-width: 768px) {
-      nav { padding: 0 5%; }
-      .hero h1 { font-size: 2.5rem; }
-      .job-header { flex-direction: column; }
-      .nav-links { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <nav>
-    <div class="nav-logo">BSP<span>.engineering</span></div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#impact">Scale</a></li>
-      <li><a href="#projects">Key Platforms</a></li>
-      <li><a href="#skills">Capabilities</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a class="nav-logo" href="#about"><span class="brand-mark" aria-hidden="true">BP</span> Basavanagouda S Patil</a>
+      <ul class="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a class="nav-contact" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
   <main class="container">
-
-    <!-- Hero / Header -->
-    <section id="about" class="hero">
-      <div class="hero-badge">
-        <span class="pulse"></span> 10+ Years of Enterprise Web Architecture
-      </div>
-      <h1>Basavanagouda S Patil</h1>
-      <div class="title-sub">Senior / Lead Frontend Engineer</div>
-      <p>
-        Architect and Lead Frontend Engineer specializing in high-availability web applications, enterprise micro-frontends, and high-throughput Web SDKs processing <strong>500M+ monthly requests</strong>. Core focus on modern Web Performance optimization, GraphQL BFF architectures, 100% WCAG 2.1 AA accessibility compliance, and accelerating SDLC velocity via AI-assisted engineering tools.
-      </p>
-      <div class="cta-group">
-        <a href="https://drive.google.com/file/d/1eICC62mJA1czdsB5uCphSgWf_6f8TXTf/view" target="_blank" class="btn btn-primary" download>
-          Download PDF Resume
-        </a>
-        <a href="https://www.linkedin.com/in/basavana-gouda-s-patil" target="_blank" class="btn btn-secondary">
-          LinkedIn Profile
-        </a>
-        <a href="mailto:bs.patil0001@gmail.com" class="btn btn-secondary">
-          Get In Touch
-        </a>
-      </div>
-    </section>
-
-    <!-- Impact Highlights -->
-    <section id="impact">
-      <h2 class="section-title">Scale & Engineering Impact</h2>
-      <div class="impact-grid">
-        <div class="impact-card">
-          <div class="number">500M+</div>
-          <div class="label">Monthly Analytics & Tracking Requests Handled via Web SDKs</div>
-        </div>
-        <div class="impact-card">
-          <div class="number">30%</div>
-          <div class="label">UI Network Latency Reduction via GraphQL BFF Design</div>
-        </div>
-        <div class="impact-card">
-          <div class="number">100%</div>
-          <div class="label">WCAG 2.1 AA Accessibility Standards Enforced Across Core Apps</div>
-        </div>
-        <div class="impact-card">
-          <div class="number">10x</div>
-          <div class="label">Client Operational Efficiency Improvement via UI Revamps</div>
+    <section id="about" class="hero" aria-labelledby="portfolio-name">
+      <div class="hero-copy">
+        <p class="eyebrow">Senior / Lead Frontend Engineer</p>
+        <h1 id="portfolio-name">Basavanagouda S Patil</h1>
+        <p>
+          I build enterprise web applications, micro-frontends, and analytics SDKs. Over <strong>10+ years</strong>, I’ve focused on making complex interfaces faster, more accessible, and easier to maintain.
+        </p>
+        <div class="cta-group">
+          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="https://drive.google.com/file/d/1eICC62mJA1czdsB5uCphSgWf_6f8TXTf/view" target="_blank" rel="noopener" class="btn btn-secondary" download>PDF résumé</a>
+          <a href="https://www.linkedin.com/in/basavana-gouda-s-patil" target="_blank" rel="noopener" class="text-link">LinkedIn</a>
         </div>
       </div>
+      <section id="impact" class="impact-block" aria-labelledby="impact-title">
+        <h2 class="impact-title" id="impact-title">Engineering Impact</h2>
+        <dl class="impact-grid">
+          <div class="impact-card">
+            <dt class="number">500M+</dt>
+            <dd class="label">Monthly analytics requests handled by web SDKs</dd>
+          </div>
+          <div class="impact-card">
+            <dt class="number">30%</dt>
+            <dd class="label">Lower UI network latency with GraphQL BFF</dd>
+          </div>
+          <div class="impact-card">
+            <dt class="number">100%</dt>
+            <dd class="label">WCAG 2.1 AA conformance across core apps</dd>
+          </div>
+          <div class="impact-card">
+            <dt class="number">10×</dt>
+            <dd class="label">Client workflow efficiency after UI redesigns</dd>
+          </div>
+        </dl>
+      </section>
     </section>
 
     <!-- Key Featured Platforms / Projects -->
-    <section id="projects">
-      <h2 class="section-title">Featured Engineering Platforms</h2>
+    <section id="projects" class="content-section">
+      <h2 class="section-title">Featured Projects</h2>
       <div class="projects-grid">
         
         <!-- Project 1: Engage at Nexthink -->
-        <div class="project-card">
-          <div>
-            <h3>Engage Platform</h3>
-            <div class="project-company">Nexthink • Telemetry & Feedback Engine</div>
-            <p>
-              Lead frontend engineering for an enterprise feedback and analytics suite. Architected dynamic feedback form creation systems and interactive OKR visualization dashboards for telemetry metrics.
-            </p>
-            <ul>
-              <li>Integrated AI sentiment analysis models directly into user interfaces for real-time analytics.</li>
-              <li>Engineered 100% WCAG 2.1 AA compliant UI using full keyboard navigation and accessible design.</li>
-              <li>Implemented Module Federation to decouple micro-service UI builds and drop bundle sizes.</li>
-            </ul>
-          </div>
+        <article class="project-card">
+          <p class="project-company">Nexthink • Telemetry & Feedback Engine</p>
+          <h3>Engage Platform</h3>
+          <p>Led frontend development for enterprise feedback forms and telemetry dashboards at Nexthink.</p>
           <div class="skill-tags">
             <span class="tag">React.js</span>
             <span class="tag">Module Federation</span>
             <span class="tag">GraphQL BFF</span>
             <span class="tag">WCAG 2.1 AA</span>
           </div>
-        </div>
+          <details class="project-details">
+            <summary>Project details <span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <ul>
+              <li>Integrated AI sentiment analysis models directly into user interfaces for real-time analytics.</li>
+              <li>Engineered 100% WCAG 2.1 AA compliant UI using full keyboard navigation and accessible design.</li>
+              <li>Implemented Module Federation to decouple micro-service UI builds and drop bundle sizes.</li>
+            </ul>
+          </details>
+        </article>
 
         <!-- Project 2: High-Scale Analytics Web SDK -->
-        <div class="project-card">
-          <div>
-            <h3>High-Throughput Analytics Web SDK</h3>
-            <div class="project-company">Freelance • Web Analytics Engine</div>
-            <p>
-              Architected a zero-dependency, lightweight Vanilla JavaScript Web SDK capable of tracking, analyzing, and delivering behavior telemetry at extreme scale with negligible runtime overhead.
-            </p>
-            <ul>
-              <li>Processed over 500M+ monthly incoming behavior requests for enterprise clients.</li>
-              <li>Designed a cross-browser Web Push Notification API built on modern Service Workers.</li>
-              <li>Established resilient browser background synchronization for offline tracking.</li>
-            </ul>
-          </div>
+        <article class="project-card">
+          <p class="project-company">Freelance • Web Analytics Engine</p>
+          <h3>High-Throughput Analytics Web SDK</h3>
+          <p>Built a lightweight JavaScript SDK for browser analytics that handles 500M+ requests a month.</p>
           <div class="skill-tags">
             <span class="tag">Vanilla JS</span>
             <span class="tag">Service Workers</span>
             <span class="tag">Web Push API</span>
             <span class="tag">500M+ Requests</span>
           </div>
-        </div>
+          <details class="project-details">
+            <summary>Project details <span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <ul>
+              <li>Processed over 500M+ monthly incoming behavior requests for enterprise clients.</li>
+              <li>Designed a cross-browser Web Push Notification API built on modern Service Workers.</li>
+              <li>Established resilient browser background synchronization for offline tracking.</li>
+            </ul>
+          </details>
+        </article>
 
         <!-- Project 3: Automotive Retail Cloud (ARC) -->
-        <div class="project-card">
-          <div>
-            <h3>Automotive Retail Cloud (ARC)</h3>
-            <div class="project-company">Tekion • Enterprise Auto Platform</div>
-            <p>
-              Spearheaded UI modules powering global cloud applications in vehicle sales, ordering, and dealer management across enterprise automotive dealerships.
-            </p>
-            <ul>
-              <li>Designed dynamic configurable form builder engines for complex real-time schema validation.</li>
-              <li>Engineered an end-to-end e-commerce platform with third-party payment gateways.</li>
-              <li>Executed UI design revamps resulting in a 10x operational efficiency gain for clients.</li>
-            </ul>
-          </div>
+        <article class="project-card">
+          <p class="project-company">Tekion • Enterprise Auto Platform</p>
+          <h3>Automotive Retail Cloud (ARC)</h3>
+          <p>Led frontend development for vehicle sales, ordering, and dealer management at Tekion.</p>
           <div class="skill-tags">
             <span class="tag">React.js</span>
             <span class="tag">Redux Toolkit</span>
             <span class="tag">Payment APIs</span>
             <span class="tag">Form Engine</span>
           </div>
-        </div>
+          <details class="project-details">
+            <summary>Project details <span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <ul>
+              <li>Designed dynamic configurable form builder engines for complex real-time schema validation.</li>
+              <li>Engineered an end-to-end e-commerce platform with third-party payment gateways.</li>
+              <li>Executed UI design revamps resulting in a 10x operational efficiency gain for clients.</li>
+            </ul>
+          </details>
+        </article>
 
         <!-- Project 4: Headless PDF Generation Service -->
-        <div class="project-card">
-          <div>
-            <h3>Headless PDF Document Generation Service</h3>
-            <div class="project-company">Tekion • Microservice Utility</div>
-            <p>
-              Architected and deployed a specialized document rendering service that repurposed existing React UI components to generate print-ready dynamic PDFs.
-            </p>
-            <ul>
-              <li>Built with Node.js, Express.js, and Puppeteer for headless browser automation.</li>
-              <li>Supported custom paper configurations, invoices, and dynamic parts ordering receipts.</li>
-              <li>Ensured exact visual parity between active client UI and output PDF assets.</li>
-            </ul>
-          </div>
+        <article class="project-card">
+          <p class="project-company">Tekion • Microservice Utility</p>
+          <h3>Headless PDF Document Generation Service</h3>
+          <p>Reused React components to render print-ready invoices and order receipts.</p>
           <div class="skill-tags">
             <span class="tag">Puppeteer</span>
             <span class="tag">Node.js</span>
             <span class="tag">Express.js</span>
             <span class="tag">React UI</span>
           </div>
-        </div>
+          <details class="project-details">
+            <summary>Project details <span class="disclosure-icon" aria-hidden="true"></span></summary>
+            <ul>
+              <li>Built with Node.js, Express.js, and Puppeteer for headless browser automation.</li>
+              <li>Supported custom paper configurations, invoices, and dynamic parts ordering receipts.</li>
+              <li>Ensured exact visual parity between active client UI and output PDF assets.</li>
+            </ul>
+          </details>
+        </article>
 
       </div>
     </section>
 
     <!-- Technical Capabilities -->
-    <section id="skills">
-      <h2 class="section-title">Technical Capabilities & Stack</h2>
+    <section id="skills" class="content-section">
+      <h2 class="section-title">Technical Capabilities</h2>
       <div class="skills-grid">
         <div class="skill-card">
           <h3>Core Web Standards & APIs</h3>
@@ -673,7 +319,7 @@
     </section>
 
     <!-- Work Experience -->
-    <section id="experience">
+    <section id="experience" class="content-section">
       <h2 class="section-title">Professional Experience</h2>
       <div class="timeline">
 
@@ -760,25 +406,25 @@
     </section>
 
     <!-- Education -->
-    <section id="education">
+    <section id="education" class="content-section">
       <h2 class="section-title">Education</h2>
-      <div class="info-card">
+      <div class="education-details">
         <h3>Master of Computer Applications (MCA)</h3>
-        <p style="color: var(--accent); margin-top: 0.25rem; font-weight: 600;">RV College of Engineering, Bangalore</p>
-        <p style="color: var(--text-dim); font-size: 0.875rem; font-family: var(--font-mono); margin-top: 0.25rem;">2013 – 2016 | CGPA: 8.2</p>
+        <p>RV College of Engineering, Bangalore</p>
+        <p>2013 – 2016 | CGPA: 8.2</p>
       </div>
     </section>
 
     <!-- Contact CTA -->
-    <section id="contact">
-      <h2 class="section-title">Contact & Connectivity</h2>
-      <div class="info-card">
-        <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">
+    <section id="contact" class="contact">
+      <h2 class="section-title">Get in touch</h2>
+      <div>
+        <p>
           Currently exploring opportunities for Lead and Senior Frontend Architecture roles.
         </p>
         <div class="cta-group">
-          <a href="mailto:bs.patil0001@gmail.com" class="btn btn-primary">E-Mail</a>
-          <a href="https://www.linkedin.com/in/basavana-gouda-s-patil" target="_blank" class="btn btn-secondary">LinkedIn Profile</a>
+          <a href="mailto:bs.patil0001@gmail.com" class="btn btn-primary">Email</a>
+          <a href="https://www.linkedin.com/in/basavana-gouda-s-patil" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn Profile</a>
         </div>
       </div>
     </section>
@@ -786,7 +432,7 @@
   </main>
 
   <footer>
-    <p>&copy; Basavanagouda S Patil</p>
+    <p class="footer-inner">&copy; Basavanagouda S Patil</p>
   </footer>
 
 </body>
