@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Basavanagouda S Patil | Lead Frontend Engineer</title>
+  <meta name="description" content="I build enterprise web applications, micro-frontends, and analytics SDKs." />
   <script>
     (() => {
       const storageKey = 'portfolio-theme';
@@ -186,29 +187,53 @@
     .project-card p:not(.project-company) { margin-block: 0.7rem 0.9rem; }
     .project-card ul, .job-bullets { margin: 0.55rem 0 0; padding-left: 1.2rem; }
     .project-card li + li, .job-bullets li + li { margin-top: 0.35rem; }
-    .project-details { margin-top: 1.05rem; border-top: 1px solid var(--line); padding-top: 0.35rem; }
-    .project-details summary { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; min-height: 2.75rem; list-style: none; color: var(--green); cursor: pointer; font-size: 0.9rem; font-weight: 730; }
-    .project-details summary::-webkit-details-marker { display: none; }
-    .project-details summary::marker { content: ""; }
-    .project-details summary:hover { text-decoration: underline; }
-    .disclosure-icon { position: relative; width: 1.65rem; aspect-ratio: 1; border-radius: 50%; background: var(--pale); }
-    .disclosure-icon::before, .disclosure-icon::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 0.65rem; height: 2px; background: currentColor; transform: translate(-50%, -50%); }
-    .disclosure-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
-    .project-details[open] .disclosure-icon::after { display: none; }
     .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .tag { padding: 0.19rem 0.55rem; background: var(--pale); color: var(--tag-text); border-radius: 0.35rem; font-size: 0.82rem; font-weight: 650; }
 
     .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
     .skill-card, .education-details { background: var(--surface); border: 1px solid var(--line); padding: 1.15rem; border-radius: 0.8rem; }
     .skill-card h3 { margin-bottom: 0.75rem; font-size: 1.04rem; }
-    .job-card { display: grid; grid-template-columns: minmax(12rem, 0.8fr) 2fr; gap: 2rem; padding: 1.35rem 0; border-top: 1px solid var(--line); }
-    .job-header { display: grid; align-content: start; gap: 0.38rem; }
-    .job-header > div:first-child { display: flex; flex-direction: column-reverse; }
-    .company { color: var(--green); font-size: 1.38rem; font-weight: 760; letter-spacing: -0.035em; }
-    .job-title { font-size: 0.95rem; font-weight: 710; }
+    .journey-layout { display: grid; grid-template-columns: minmax(12.5rem, 0.85fr) minmax(0, 2.3fr); gap: clamp(1rem, 3vw, 2rem); }
+    .journey-layout > nav { position: sticky; top: 1.5rem; align-self: start; }
+    .journey-steps { position: relative; padding: 0; margin: 0; list-style: none; }
+    .journey-steps::before { content: ""; position: absolute; inset: 1.45rem auto 1.45rem 0.95rem; width: 2px; background: var(--line); }
+    .journey-steps a { position: relative; display: grid; grid-template-columns: 0.7rem 1fr; gap: 0.65rem; align-items: center; min-height: 3.55rem; margin-bottom: 0.3rem; padding: 0.46rem 0.7rem 0.46rem 0.65rem; border: 1px solid transparent; border-radius: 0.7rem; color: var(--ink); line-height: 1.25; text-decoration: none; }
+    .journey-steps a::before { content: ""; width: 0.65rem; aspect-ratio: 1; border: 2px solid var(--green); border-radius: 50%; background: var(--paper); }
+    .journey-steps a:hover { background: var(--pale); }
+    .journey-steps a[aria-current="location"] { background: var(--mint); border-color: var(--green); }
+    .journey-steps a[aria-current="location"]::before { background: var(--green); }
+    .journey-steps strong { display: block; font-size: 0.94rem; }
+    .journey-steps small { color: var(--muted); font-size: 0.83rem; }
+    .journey-progress {
+      --progress: 0%;
+      height: 0.28rem;
+      margin-top: 0.75rem;
+      overflow: hidden;
+      border-radius: 1rem;
+      background: var(--line);
+    }
+    .journey-progress::before {
+      content: "";
+      display: block;
+      width: var(--progress);
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green);
+    }
+
+    .journey-roles { display: grid; gap: 0.9rem; min-width: 0; }
+    .job-card { padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+    .job-card:target { border-color: var(--green); }
+    .job-header { margin-bottom: 1rem; }
+    .job-header h3 { font-size: clamp(1.55rem, 3vw, 2.3rem); line-height: 1.13; letter-spacing: -0.045em; margin-block: 0.25rem 0.45rem; }
+    .job-role { color: var(--green); font-weight: 720; }
     .date-location, .job-bullets, .education-details { color: var(--muted); }
-    .date-location { font-size: 0.85rem; }
-    .job-bullets { margin-top: 0; }
+    .date-location { font-size: 0.88rem; }
+    .job-bullets { margin-top: 0; max-width: 66ch; }
+    .job-bullets li::marker { color: var(--green); }
+    .journey-projects { display: flex; flex-wrap: wrap; gap: 0.45rem 1rem; margin-top: 1.05rem; }
+    .journey-projects a { font-weight: 720; font-size: 0.9rem; }
+    .project-card:target { outline: 2px solid var(--green); outline-offset: 3px; }
     .education-details h3 { color: var(--ink); font-size: 1.13rem; }
     .contact { margin-block: 1.3rem 3rem; padding: clamp(1.3rem, 4vw, 2.65rem); background: var(--mint); border-radius: 1rem; }
     .contact .section-title { margin-bottom: 0.55rem; }
@@ -223,8 +248,13 @@
     @media (max-width: 37rem) {
       .nav-inner { align-items: flex-start; flex-direction: column; gap: 0.38rem; padding-block: 0.72rem 0.45rem; }
       .nav-links .nav-contact { padding-inline: 0.5rem; }
-      .projects-grid, .skills-grid, .job-card { grid-template-columns: minmax(0, 1fr); }
-      .job-card { gap: 0.85rem; }
+      .projects-grid, .skills-grid, .journey-layout { grid-template-columns: minmax(0, 1fr); }
+      .journey-layout > nav { top: 0; z-index: 2; background: var(--paper); padding-block: 0.45rem; }
+      .journey-steps { display: flex; overflow-x: auto; gap: 0.4rem; padding: 0.3rem; }
+      .journey-steps::before { display: none; }
+      .journey-steps a { white-space: nowrap; margin: 0; border-color: var(--line); }
+      .journey-progress { margin-top: 0.3rem; }
+      .job-card { scroll-margin-top: 6.5rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -237,9 +267,9 @@
     <nav class="nav-inner" aria-label="Main navigation">
       <a class="nav-logo" href="#about"><span class="brand-mark" aria-hidden="true">BP</span> Basavanagouda S Patil</a>
       <ul class="nav-links">
+        <li><a href="#experience">Career journey</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
         <li><a class="nav-contact" href="#contact">Contact</a></li>
         <li>
           <label class="theme-switch" hidden>
@@ -268,9 +298,10 @@
           I build enterprise web applications, micro-frontends, and analytics SDKs. Over <strong>10+ years</strong>, I’ve focused on making complex interfaces faster, more accessible, and easier to maintain.
         </p>
         <div class="cta-group">
-          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="#experience" class="btn btn-primary">Explore my journey</a>
           <a href="https://drive.google.com/file/d/1eICC62mJA1czdsB5uCphSgWf_6f8TXTf/view" target="_blank" rel="noopener" class="btn btn-secondary" download>PDF résumé</a>
           <a href="https://www.linkedin.com/in/basavana-gouda-s-patil" target="_blank" rel="noopener" class="text-link">LinkedIn</a>
+          <a href="#projects" class="text-link">Featured projects</a>
         </div>
       </div>
       <section id="impact" class="impact-block" aria-labelledby="impact-title">
@@ -296,13 +327,100 @@
       </section>
     </section>
 
+    <section id="experience" class="content-section" aria-labelledby="journey-title">
+      <h2 class="section-title" id="journey-title">Professional Experience</h2>
+      <div class="journey-layout">
+        <nav aria-label="Career timeline">
+          <ol class="journey-steps">
+          <li><a href="#career-proven-logic"><span><strong>Proven Logic</strong><small>2016–2017</small></span></a></li>
+          <li><a href="#career-directi"><span><strong>Directi</strong><small>2017–2019</small></span></a></li>
+          <li><a href="#career-freelance"><span><strong>Self-Employed</strong><small>2019</small></span></a></li>
+          <li><a href="#career-tekion"><span><strong>Tekion</strong><small>2019–2022</small></span></a></li>
+          <li><a href="#career-nexthink"><span><strong>Nexthink</strong><small>2022–Present</small></span></a></li>
+          </ol>
+          <div class="journey-progress" role="progressbar" aria-label="Career journey progress" aria-valuenow="0" hidden></div>
+        </nav>
+        <div class="journey-roles">
+            <article class="job-card" id="career-proven-logic">
+              <header class="job-header">
+                <h3>Proven Logic</h3>
+                <p class="job-role">Software Development Engineer</p>
+                <p class="date-location">Jul 2016 – Oct 2017 | India</p>
+              </header>
+              <ul class="job-bullets">
+                <li><strong>Community Platforms:</strong> Built full-stack MEAN applications, developing local community reselling platforms and on-demand service booking modules.</li>
+              </ul>
+            </article>
+            <article class="job-card" id="career-directi">
+              <header class="job-header">
+                <h3>Directi</h3>
+                <p class="job-role">Software Development Engineer</p>
+                <p class="date-location">Oct 2017 – Jan 2019 | India</p>
+              </header>
+              <ul class="job-bullets">
+                <li><strong>SPA Architecture:</strong> Developed responsive, high-performance SPAs using modern ES6+ JavaScript, HTML5, CSS3, and REST APIs.</li>
+                <li><strong>Build System Migration:</strong> Spearheaded the build system migration from Gulp to Webpack 4, enabling tree-shaking and accelerating developer turnaround times.</li>
+              </ul>
+            </article>
+            <article class="job-card" id="career-freelance">
+              <header class="job-header">
+                <h3>Self-Employed</h3>
+                <p class="job-role">Freelance JavaScript Developer</p>
+                <p class="date-location">Jan 2019 – May 2019 | India</p>
+              </header>
+              <ul class="job-bullets">
+                <li><strong>High-Scale Web SDK Engineering:</strong> Built lightweight Vanilla JavaScript Web SDKs processing 500M+ monthly incoming analytics requests with minimal runtime memory footprint.</li>
+                <li><strong>Web Push API Integration:</strong> Designed a cross-browser push notification API utilizing Service Worker standards to guarantee delivery consistency.</li>
+              </ul>
+              <div class="journey-projects">
+                <a href="#project-analytics-sdk">High-Throughput Analytics Web SDK</a>
+              </div>
+            </article>
+            <article class="job-card" id="career-tekion">
+              <header class="job-header">
+                <h3>Tekion</h3>
+                <p class="job-role">Senior Software Engineer</p>
+                <p class="date-location">May 2019 – Sep 2022 | India</p>
+              </header>
+              <ul class="job-bullets">
+                <li><strong>Automotive Enterprise UI Architecture:</strong> Led frontend development for cloud platforms in the automotive enterprise domain, building high-availability, low-latency React components.</li>
+                <li><strong>Dynamic Form Builder Platform:</strong> Built a configurable form builder engine for survey capture, supporting dynamic JSON schema validation in real time.</li>
+                <li><strong>Product Revamps & Usability Gains:</strong> Partnered with product leaders to redesign legacy UI workflows, reducing client operational effort by 10x.</li>
+                <li><strong>Headless Microservices:</strong> Developed a headless PDF generation microservice using Puppeteer, Express.js, and Node.js that re-used client React UI components.</li>
+              </ul>
+              <div class="journey-projects">
+                <a href="#project-automotive-retail">Automotive Retail Cloud (ARC)</a>
+                <a href="#project-document-generation">Headless PDF Document Generation Service</a>
+              </div>
+            </article>
+            <article class="job-card" id="career-nexthink">
+              <header class="job-header">
+                <h3>Nexthink</h3>
+                <p class="job-role">Senior Software Engineer</p>
+                <p class="date-location">Sep 2022 – Present | India</p>
+              </header>
+              <ul class="job-bullets">
+                <li><strong>Frontend & Full-Stack Architecture:</strong> Architected, developed, and deployed scalable, high-availability web applications serving millions of active users using React.js, Node.js, and RESTful APIs.</li>
+                <li><strong>GraphQL BFF Pattern:</strong> Designed and built a Backend-for-Frontend (BFF) layer using GraphQL, eliminating data over-fetching and boosting UI network performance by 30%.</li>
+                <li><strong>System Scalability & Performance:</strong> Optimized overall application throughput by 25% through advanced software design patterns, caching strategies, and code refactoring.</li>
+                <li><strong>Engineering Productivity & AI Integration:</strong> Standardized AI-assisted developer workflows across teams using GitHub Copilot, Windsurf, and Cursor to accelerate release delivery.</li>
+                <li><strong>Leadership & CI/CD Pipelines:</strong> Mentored junior frontend engineers, established code standards, and owned deployment automated via Jenkins, Docker, Kubernetes, and ArgoCD.</li>
+              </ul>
+              <div class="journey-projects">
+                <a href="#project-engage">Engage Platform</a>
+              </div>
+            </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Key Featured Platforms / Projects -->
     <section id="projects" class="content-section">
       <h2 class="section-title">Featured Projects</h2>
       <div class="projects-grid">
         
         <!-- Project 1: Engage at Nexthink -->
-        <article class="project-card">
+        <article id="project-engage" class="project-card">
           <p class="project-company">Nexthink • Telemetry & Feedback Engine</p>
           <h3>Engage Platform</h3>
           <p>Led frontend development for enterprise feedback forms and telemetry dashboards at Nexthink.</p>
@@ -312,18 +430,15 @@
             <span class="tag">GraphQL BFF</span>
             <span class="tag">WCAG 2.1 AA</span>
           </div>
-          <details class="project-details">
-            <summary>Project details <span class="disclosure-icon" aria-hidden="true"></span></summary>
-            <ul>
-              <li>Integrated AI sentiment analysis models directly into user interfaces for real-time analytics.</li>
-              <li>Engineered 100% WCAG 2.1 AA compliant UI using full keyboard navigation and accessible design.</li>
-              <li>Implemented Module Federation to decouple micro-service UI builds and drop bundle sizes.</li>
-            </ul>
-          </details>
+          <ul>
+            <li>Integrated AI sentiment analysis models directly into user interfaces for real-time analytics.</li>
+            <li>Engineered 100% WCAG 2.1 AA compliant UI using full keyboard navigation and accessible design.</li>
+            <li>Implemented Module Federation to decouple micro-service UI builds and drop bundle sizes.</li>
+          </ul>
         </article>
 
         <!-- Project 2: High-Scale Analytics Web SDK -->
-        <article class="project-card">
+        <article id="project-analytics-sdk" class="project-card">
           <p class="project-company">Freelance • Web Analytics Engine</p>
           <h3>High-Throughput Analytics Web SDK</h3>
           <p>Built a lightweight JavaScript SDK for browser analytics that handles 500M+ requests a month.</p>
@@ -333,18 +448,15 @@
             <span class="tag">Web Push API</span>
             <span class="tag">500M+ Requests</span>
           </div>
-          <details class="project-details">
-            <summary>Project details <span class="disclosure-icon" aria-hidden="true"></span></summary>
-            <ul>
-              <li>Processed over 500M+ monthly incoming behavior requests for enterprise clients.</li>
-              <li>Designed a cross-browser Web Push Notification API built on modern Service Workers.</li>
-              <li>Established resilient browser background synchronization for offline tracking.</li>
-            </ul>
-          </details>
+          <ul>
+            <li>Processed over 500M+ monthly incoming behavior requests for enterprise clients.</li>
+            <li>Designed a cross-browser Web Push Notification API built on modern Service Workers.</li>
+            <li>Established resilient browser background synchronization for offline tracking.</li>
+          </ul>
         </article>
 
         <!-- Project 3: Automotive Retail Cloud (ARC) -->
-        <article class="project-card">
+        <article id="project-automotive-retail" class="project-card">
           <p class="project-company">Tekion • Enterprise Auto Platform</p>
           <h3>Automotive Retail Cloud (ARC)</h3>
           <p>Led frontend development for vehicle sales, ordering, and dealer management at Tekion.</p>
@@ -354,18 +466,15 @@
             <span class="tag">Payment APIs</span>
             <span class="tag">Form Engine</span>
           </div>
-          <details class="project-details">
-            <summary>Project details <span class="disclosure-icon" aria-hidden="true"></span></summary>
-            <ul>
-              <li>Designed dynamic configurable form builder engines for complex real-time schema validation.</li>
-              <li>Engineered an end-to-end e-commerce platform with third-party payment gateways.</li>
-              <li>Executed UI design revamps resulting in a 10x operational efficiency gain for clients.</li>
-            </ul>
-          </details>
+          <ul>
+            <li>Designed dynamic configurable form builder engines for complex real-time schema validation.</li>
+            <li>Engineered an end-to-end e-commerce platform with third-party payment gateways.</li>
+            <li>Executed UI design revamps resulting in a 10x operational efficiency gain for clients.</li>
+          </ul>
         </article>
 
         <!-- Project 4: Headless PDF Generation Service -->
-        <article class="project-card">
+        <article id="project-document-generation" class="project-card">
           <p class="project-company">Tekion • Microservice Utility</p>
           <h3>Headless PDF Document Generation Service</h3>
           <p>Reused React components to render print-ready invoices and order receipts.</p>
@@ -375,14 +484,11 @@
             <span class="tag">Express.js</span>
             <span class="tag">React UI</span>
           </div>
-          <details class="project-details">
-            <summary>Project details <span class="disclosure-icon" aria-hidden="true"></span></summary>
-            <ul>
-              <li>Built with Node.js, Express.js, and Puppeteer for headless browser automation.</li>
-              <li>Supported custom paper configurations, invoices, and dynamic parts ordering receipts.</li>
-              <li>Ensured exact visual parity between active client UI and output PDF assets.</li>
-            </ul>
-          </details>
+          <ul>
+            <li>Built with Node.js, Express.js, and Puppeteer for headless browser automation.</li>
+            <li>Supported custom paper configurations, invoices, and dynamic parts ordering receipts.</li>
+            <li>Ensured exact visual parity between active client UI and output PDF assets.</li>
+          </ul>
         </article>
 
       </div>
@@ -441,93 +547,6 @@
       </div>
     </section>
 
-    <!-- Work Experience -->
-    <section id="experience" class="content-section">
-      <h2 class="section-title">Professional Experience</h2>
-      <div class="timeline">
-
-        <!-- Nexthink -->
-        <article class="job-card">
-          <div class="job-header">
-            <div>
-              <div class="job-title">Senior Software Engineer</div>
-              <div class="company">Nexthink</div>
-            </div>
-            <div class="date-location">Sep 2022 – Present | India</div>
-          </div>
-          <ul class="job-bullets">
-            <li><strong>Frontend & Full-Stack Architecture:</strong> Architected, developed, and deployed scalable, high-availability web applications serving millions of active users using React.js, Node.js, and RESTful APIs.</li>
-            <li><strong>GraphQL BFF Pattern:</strong> Designed and built a Backend-for-Frontend (BFF) layer using GraphQL, eliminating data over-fetching and boosting UI network performance by 30%.</li>
-            <li><strong>System Scalability & Performance:</strong> Optimized overall application throughput by 25% through advanced software design patterns, caching strategies, and code refactoring.</li>
-            <li><strong>Engineering Productivity & AI Integration:</strong> Standardized AI-assisted developer workflows across teams using GitHub Copilot, Windsurf, and Cursor to accelerate release delivery.</li>
-            <li><strong>Leadership & CI/CD Pipelines:</strong> Mentored junior frontend engineers, established code standards, and owned deployment automated via Jenkins, Docker, Kubernetes, and ArgoCD.</li>
-          </ul>
-        </article>
-
-        <!-- Tekion -->
-        <article class="job-card">
-          <div class="job-header">
-            <div>
-              <div class="job-title">Senior Software Engineer</div>
-              <div class="company">Tekion</div>
-            </div>
-            <div class="date-location">May 2019 – Sep 2022 | India</div>
-          </div>
-          <ul class="job-bullets">
-            <li><strong>Automotive Enterprise UI Architecture:</strong> Led frontend development for cloud platforms in the automotive enterprise domain, building high-availability, low-latency React components.</li>
-            <li><strong>Dynamic Form Builder Platform:</strong> Built a configurable form builder engine for survey capture, supporting dynamic JSON schema validation in real time.</li>
-            <li><strong>Product Revamps & Usability Gains:</strong> Partnered with product leaders to redesign legacy UI workflows, reducing client operational effort by 10x.</li>
-            <li><strong>Headless Microservices:</strong> Developed a headless PDF generation microservice using Puppeteer, Express.js, and Node.js that re-used client React UI components.</li>
-          </ul>
-        </article>
-
-        <!-- Freelance -->
-        <article class="job-card">
-          <div class="job-header">
-            <div>
-              <div class="job-title">Freelance JavaScript Developer</div>
-              <div class="company">Self-Employed</div>
-            </div>
-            <div class="date-location">Jan 2019 – May 2019 | India</div>
-          </div>
-          <ul class="job-bullets">
-            <li><strong>High-Scale Web SDK Engineering:</strong> Built lightweight Vanilla JavaScript Web SDKs processing 500M+ monthly incoming analytics requests with minimal runtime memory footprint.</li>
-            <li><strong>Web Push API Integration:</strong> Designed a cross-browser push notification API utilizing Service Worker standards to guarantee delivery consistency.</li>
-          </ul>
-        </article>
-
-        <!-- Directi -->
-        <article class="job-card">
-          <div class="job-header">
-            <div>
-              <div class="job-title">Software Development Engineer</div>
-              <div class="company">Directi</div>
-            </div>
-            <div class="date-location">Oct 2017 – Jan 2019 | India</div>
-          </div>
-          <ul class="job-bullets">
-            <li><strong>SPA Architecture:</strong> Developed responsive, high-performance SPAs using modern ES6+ JavaScript, HTML5, CSS3, and REST APIs.</li>
-            <li><strong>Build System Migration:</strong> Spearheaded the build system migration from Gulp to Webpack 4, enabling tree-shaking and accelerating developer turnaround times.</li>
-          </ul>
-        </article>
-
-        <!-- Proven Logic -->
-        <article class="job-card">
-          <div class="job-header">
-            <div>
-              <div class="job-title">Software Development Engineer</div>
-              <div class="company">Proven Logic</div>
-            </div>
-            <div class="date-location">Jul 2016 – Oct 2017 | India</div>
-          </div>
-          <ul class="job-bullets">
-            <li><strong>Community Platforms:</strong> Built full-stack MEAN applications, developing local community reselling platforms and on-demand service booking modules.</li>
-          </ul>
-        </article>
-
-      </div>
-    </section>
-
     <!-- Education -->
     <section id="education" class="content-section">
       <h2 class="section-title">Education</h2>
@@ -557,6 +576,52 @@
   <footer>
     <p class="footer-inner">&copy; Basavanagouda S Patil</p>
   </footer>
+
+  <script>
+    (() => {
+      const timeline = document.querySelector('.journey-steps');
+      const links = [...timeline.querySelectorAll('a')];
+      const roles = links.map(link => document.getElementById(link.hash.slice(1)));
+      const progress = document.querySelector('.journey-progress');
+      let activeLink;
+      let frame;
+
+      function updateJourney() {
+        frame = undefined;
+        const readingLine = Math.min(150, window.innerHeight * 0.26);
+        const bounds = roles.map(role => role.getBoundingClientRect());
+        const first = bounds[0];
+        const last = bounds[bounds.length - 1];
+        const percent = Math.round(100 * Math.max(0, Math.min(1,
+          (readingLine - first.top) / (last.bottom - first.top))));
+        progress.style.setProperty('--progress', `${percent}%`);
+        progress.setAttribute('aria-valuenow', percent);
+
+        const index = Math.max(0, bounds.findLastIndex(role => role.top <= readingLine));
+        const link = links[index];
+        if (link === activeLink) return;
+        activeLink?.removeAttribute('aria-current');
+        link.setAttribute('aria-current', 'location');
+        activeLink = link;
+
+        const track = timeline.getBoundingClientRect();
+        const item = link.getBoundingClientRect();
+        if (item.left < track.left || item.right > track.right) {
+          timeline.scrollLeft += item.left - track.left - 5;
+        }
+      }
+
+      function scheduleUpdate() {
+        frame ??= requestAnimationFrame(updateJourney);
+      }
+
+      progress.hidden = false;
+      scheduleUpdate();
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate);
+      window.addEventListener('pageshow', scheduleUpdate);
+    })();
+  </script>
 
 </body>
 </html>
